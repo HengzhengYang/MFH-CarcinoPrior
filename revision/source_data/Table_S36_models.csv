@@ -1,0 +1,8 @@
+﻿model,members
+MFH-CarcinoPrior,RandomForest_MACCS|MPNN|MolFormer_CUDA_Logistic
+Five members,RandomForest_MACCS|RBF_SVM_MACCS|GCN|MPNN|MolFormer_CUDA_Logistic
+Fourteen members,RandomForest_ECFP4|RandomForest_MACCS|RBF_SVM_ECFP4|RBF_SVM_MACCS|XGBoost_ECFP4|XGBoost_MACCS|LightGBM_ECFP4|LightGBM_MACCS|GCN|GAT|MPNN|AttentiveFP|ChemBERTa_CUDA_Logistic|MolFormer_CUDA_Logistic
+Best MACCS,RBF_SVM_MACCS
+Best ECFP4,RandomForest_ECFP4
+Fingerprint 8,RandomForest_ECFP4|RandomForest_MACCS|RBF_SVM_ECFP4|RBF_SVM_MACCS|XGBoost_ECFP4|XGBoost_MACCS|LightGBM_ECFP4|LightGBM_MACCS
+Fingerprint top 3,RandomForest_ECFP4|RBF_SVM_MACCS|RandomForest_MACCS

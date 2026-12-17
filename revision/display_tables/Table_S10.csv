@@ -1,0 +1,11 @@
+﻿Scenario,Split,n,Positive,Negative,ROC-AUC,AUPRC,Brier,MCC
+Core bioassay only,Group-random,1208,668,540,0.7439,0.7864,0.2056,0.3327
+Core bioassay only,Scaffold,1208,668,540,0.7316,0.78,0.2125,0.3212
+Primary conflict-excluded,Group-random,1494,738,756,0.7973,0.7915,0.1894,0.4447
+Primary conflict-excluded,Scaffold,1494,738,756,0.7864,0.7829,0.1953,0.4236
+Conflict-negative,Group-random,1522,734,788,0.7879,0.7802,0.192,0.4193
+Conflict-negative,Scaffold,1522,734,788,0.7661,0.7536,0.2013,0.3861
+Conflict-positive,Group-random,1526,770,756,0.7899,0.7956,0.1916,0.4137
+Conflict-positive,Scaffold,1526,770,756,0.7775,0.7726,0.1979,0.4187
+Strict statement exclusion,Group-random,1216,460,756,0.8356,0.7799,0.1616,0.5332
+Strict statement exclusion,Scaffold,1216,460,756,0.7925,0.7343,0.1769,0.4435
