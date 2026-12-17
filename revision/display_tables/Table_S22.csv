@@ -1,0 +1,11 @@
+﻿Setting,Configuration
+Development partitions,"1,494 development units; five outer scaffold-group test folds containing 282, 59, 560, 321 and 272 units."
+CarcinoPred-EL learners,Seven fingerprint views as specified in Table S14; each view uses 192-tree ExtraTrees with minimum leaf size 2 and an RBF-SVM with C=2 and gamma=scale. Both use balanced class weights.
+SVM preprocessing and calibration,"StandardScaler fitted to the relevant training partition, applied only to the SVM branch. Platt logistic calibration uses C=1, at most 1,000 iterations and no class weights; internal five-fold cross-fitted decision scores supply the calibration fit."
+Neural optimization,"CONCERTO, MMF-MCP and DCAMCP: AdamW, learning rate 0.001, weight decay 0.0001, batch size 64; binary cross-entropy with logits and no explicit class weights."
+Epoch selection,"At most 80 epochs, patience 12 and minimum validation-loss improvement 10^-6. Internal fold 0 selects the epoch count; temporary weights are discarded before fresh initialization and full-partition fitting. All three full-development neural models selected six epochs."
+SMILES input,Fixed character vocabulary with PAD and unknown tokens; maximum length 128 characters.
+Feature and image preprocessing,"Graph summaries, descriptors and concatenated fingerprints are unscaled. Molecular images are normalized by 255. Nonfinite descriptors: NaN replaced by zero; positive/negative infinity replaced by +/-10^6."
+Comparator external bootstrap,"10,000 class-stratified draws with replacement per view. ISSCAN 199 used 135 positive and 64 negative records. Balanced-128 used 64 per class. Development thresholds remained fixed."
+Comparator development bootstrap,"Pooled out-of-fold predictions; 899 connected components jointly defined by CV identity and scaffold membership, sampled with replacement while retaining within-component row multiplicities. 10,000 valid replicates; PCG64 seed 2026080208. MCC uses fixed threshold 0.5."
+Interval summary and metric scope,"Two-sided 95% percentile intervals with linear interpolation at percentiles 2.5 and 97.5. Table S21 intervals describe pooled predictions, with fixed-0.5 MCC; Table S15 reports fold-macro means and Table S16 post-hoc optimal-threshold MCC. Ensemble external bootstrap settings are in SM2."

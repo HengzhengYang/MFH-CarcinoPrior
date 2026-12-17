@@ -1,0 +1,21 @@
+﻿rank,mean_absolute_SHAP,key,SMARTS,definition,count_must_exceed,chemical_meaning
+1,0.0147006653099454,123,[#8]~[#6]~[#8],OCO,0,Carbon bonded to two oxygens
+2,0.0139706655684417,157,[#6]-[#8],C-O,0,Carbon–oxygen single bond
+3,0.0133054830471848,146,[#8],O > 2,2,At least three oxygen atoms
+4,0.0128553413592586,98,[!#6;!#1]1~*~*~*~*~*~1,QAAAAA@1,0,Six-membered ring containing a heteroatom
+5,0.0126319705296343,71,[#7]~[#8],NO,0,Nitrogen bonded to oxygen
+6,0.0122187362388882,94,[!#6;!#1]~[#7],QN,0,Heteroatom bonded to nitrogen
+7,0.012001757055949,63,[#7]=[#8],N=O,0,Nitrogen–oxygen double bond
+8,0.0117032552593008,52,[#7]~[#7],NN,0,Nitrogen bonded to nitrogen
+9,0.0108373648030969,70,[!#6;!#1]~[#7]~[!#6;!#1],QNQ,0,Nitrogen bonded to two heteroatoms
+10,0.0094664460886522,88,[#16],S,0,Sulfur
+11,0.0094151709990689,163,*1~*~*~*~*~*~1,6M Ring,0,Six-membered ring
+12,0.0092257268955463,154,[#6]=[#8],C=O,0,Carbonyl
+13,0.0087885786116085,104,[!#6;!#1;!H0]~*~[CH2]~*,QHACH2A,0,Hydrogen-bearing heteroatom–atom–methylene–atom path
+14,0.0077234072634146,143,*@*!@[#8],A$A!O,0,Ring bond next to a non-ring bond to oxygen
+15,0.0074238887943904,119,[#7]=*,N=A,0,Nitrogen double-bonded to another atom
+16,0.0071378106209907,121,[#7;R],N Heterocycle,0,Ring nitrogen
+17,0.0066548847785387,127,*@*!@[#8],A$A!O > 1 (&...) Spec Incomplete,1,Multiple ring-bonded motifs bearing oxygen via a non-ring bond
+18,0.0065511309398748,65,c:n,C%N,0,Aromatic carbon–aromatic nitrogen bond
+19,0.0063947161364257,81,[#16]~*(~*)~*,SA(A)A,0,Sulfur attached to an atom with at least two other neighbors
+20,0.0059655931390063,84,[NH2],NH2,0,Nitrogen bearing two hydrogens

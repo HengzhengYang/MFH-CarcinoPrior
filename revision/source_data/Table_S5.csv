@@ -1,0 +1,5 @@
+﻿Combination,ROC-AUC,AUPRC,Brier,Log loss,"MCC fixed, macro","MCC 0.5, macro","MCC fixed, pooled"
+Three-member baseline,0.7960,0.7925,0.1868,0.5542,0.4418,0.4094,0.4300
+Remove random forest–MACCS,0.7814,0.7613,0.1931,0.5691,0.3972,0.4132,0.3923
+Remove MPNN,0.7886,0.7896,0.1890,0.5599,0.4322,0.4214,0.4132
+Remove MolFormer–logistic,0.7911,0.7791,0.1867,0.5515,0.4078,0.3999,0.4071

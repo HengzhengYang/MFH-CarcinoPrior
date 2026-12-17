@@ -1,3 +1,18 @@
 weights/e005/*.pt filter=lfs diff=lfs merge=lfs -text
 weights/e005/*.joblib filter=lfs diff=lfs merge=lfs -text
 weights/molformer_backbone/*.safetensors filter=lfs diff=lfs merge=lfs -text
+
+# Preserve source-table bytes, compressed data and docking coordinates.
+revision/** -text
+# Original CSV line endings, verbatim ring helper and fixed-width PDBQT atom records.
+revision/**/*.csv whitespace=cr-at-eol
+revision/screening/ring_alerts.py whitespace=cr-at-eol,-blank-at-eof
+revision/structure/docking/**/*.pdbqt whitespace=-blank-at-eol
+
+# Retain the line endings used for the original release sizes and asset hashes.
+data/** text eol=lf
+data/training_provenance/original/*.csv text eol=crlf
+code/original_project/** text eol=lf
+docs/existing_model_reference/** text eol=lf
+weights/molformer_backbone/*.json text eol=lf
+weights/molformer_backbone/*.py text eol=lf
