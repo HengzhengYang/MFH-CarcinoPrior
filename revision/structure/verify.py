@@ -49,16 +49,19 @@ def check_network():
     require(ahr == {"F006", "F008", "F014"}, "S62 AHR support mismatch")
 
     terms = defaultdict(list)
-    for row in table(75, 228):
+    for row in table(75, 23344):
         terms[row["scenario"], row["collection"]].append(row)
-    # Benjamini–Hochberg within a single target set and annotation collection.
+    # Adjust over all tested terms before applying the three-hit reporting rule.
     for key, entries in terms.items():
+        require(len({r["term"] for r in entries}) == len(entries), (key, "Duplicate S75 term"))
         entries.sort(key=lambda r: float(r["p"]))
         q = 1.0
         for rank in range(len(entries), 0, -1):
             item = entries[rank - 1]
             q = min(q, len(entries) * float(item["p"]) / rank)
             require(math.isclose(float(item["q"]), q, rel_tol=1e-8, abs_tol=1e-12), (key, item["term"]))
+            reported = q <= 0.05 and int(item["hits"]) >= 3
+            require(item["reported"] == ("Yes" if reported else "No"), (key, item["term"], "S75 reporting"))
     scenarios = {"principal": 62, "p_ge_0.25": 16, "p_ge_0.50": 8, "NP1_only": 4}
     collections = ("GO_BP", "GO_CC", "GO_MF", "Reactome")
     expected = set(product(scenarios, ("functional", "physical"), collections))
@@ -71,13 +74,16 @@ def check_network():
         require(np1 <= symbols and ("AHR" in symbols) == (scenario == "principal"), key)
         subset = terms[scenario, coll]
         require(len(subset) == int(row["tested"]), key)
-        require(all(r["n"] == row["mapped_n"] and int(r["hits"]) >= 3 for r in subset), key)
-        sig = {r["term"] for r in subset if float(r["q"]) <= 0.05}
-        base = {r["term"] for r in terms["principal", coll] if float(r["q"]) <= 0.05}
-        actual = (len(sig), len(base), len(sig & base))
-        require(actual == tuple(int(row[k]) for k in ("sig_terms", "baseline_sig", "reproduced")), key)
+        require(all(r["n"] == row["mapped_n"] for r in subset), key)
+        significant = sum(float(r["q"]) <= 0.05 for r in subset)
+        reported = {r["term"] for r in subset if r["reported"] == "Yes"}
+        base = {r["term"] for r in terms["principal", coll] if r["reported"] == "Yes"}
+        recovered = len(reported & base)
+        cols = ("significant_full", "reported_ge3", "baseline_reported", "reproduced")
+        require((significant, len(reported), len(base), recovered) == tuple(int(row[k]) for k in cols), key)
+        require(math.isclose(float(row["fraction_reproduced"]), recovered / len(base)), key)
     require(not expected, "S61 missing rows")
-    print("S61, S62, S75: 65 evidence records and 228 term records checked.")
+    print("S61, S62, S75: 65 evidence records and 23,344 tests checked.")
 
 
 def check_poses():

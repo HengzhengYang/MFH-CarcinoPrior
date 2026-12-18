@@ -2,7 +2,7 @@
 
 ## Edition and provenance
 
-The reference edition is the clean manuscript, supplement, workbook and source archive prepared on 18 December 2026. The source archive SHA-256 is `1e0d69baa5a38dbe75469f87042a38db6de5cc576d38122298d0e04d5e36985b`. All 59 data members in [source_data/](source_data/) retain their original bytes. The [revision guide](README.md) and [table index](TABLES_AND_FIGURES.md) describe their interpretation. The nine full workbook tables are S46, S48, S65–S68, S74, S75 and S77. The [display exports](display_tables/) retain the remaining table bodies at publication precision.
+The reference edition is the clean manuscript, supplement, workbook and source archive prepared on 18 December 2026. The source archive SHA-256 is `610be0016ecdc88b5d96723032944601cfd51754ceff32eb078fcc744f55d80c`. All 59 data members in [source_data/](source_data/) retain their original bytes. The [revision guide](README.md) and [table index](TABLES_AND_FIGURES.md) describe their interpretation. The nine full workbook tables are S46, S48, S65–S68, S74, S75 and S77. The [display exports](display_tables/) retain the remaining table bodies at publication precision.
 
 The study data files combine prior release inputs, saved study predictions, derived measurements and selected upstream fields. The [manifest](manifest.csv) records their package paths and checksums. Original source fields in S34, S62 and S76 include provenance identifiers and historical file references. These are labels from the source tables. The runnable scripts use repository-relative paths.
 
